@@ -1,198 +1,144 @@
 # Zafiro POS
 
-**Punto de venta móvil y offline-first para bodegas y comercios venezolanos.**
+**Offline-first point of sale for small shops.** Sell, charge, give credit and print
+tickets with no internet — the till keeps working when the network does not.
 
-La caja funciona sin internet: vende, cobra, fía y emite ticket aunque no haya señal.
-Vuelve a la vida cuando la hay, para actualizar la tasa de cambio.
+Android · React Native + Expo SDK 58 · TypeScript · Encrypted SQLite (SQLCipher)
 
-Android · React Native + Expo SDK 58 · TypeScript · SQLite cifrado (SQLCipher)
-
-![Venta](docs/screenshots/04-venta.png)
+![Sale](docs/screenshots/04-venta.png)
 
 ---
 
-## 🧭 Qué resuelve
+## What it solves
 
-Un POS pensado para cómo se vende de verdad en un comercio pequeño:
-
-| Problema real | Cómo lo resuelve |
+| Real business problem | How Zafiro handles it |
 |---|---|
-| "Se fue el internet y no puedo cobrar" | Todo corre en el teléfono; la venta no depende de la red |
-| "Los precios están en dólares pero cobro en bolívares" | Doble moneda con tasa BCV editable y conversión por venta |
-| "El cliente se llevó la mercancía fiada" | Cuenta por cobrar por cliente, con abonos y saldo |
-| "No sé cuánto vendí hoy" | Reportes por día, semana, mes o período, exportables a CSV y PDF |
-| "Cualquiera abre la caja" | PIN con Argon2id, biometría y bloqueo de capturas de pantalla |
-| "Se me dañó el teléfono y perdí todo" | Copias de seguridad manuales y automáticas |
+| "The internet went down and I can't charge" | Everything runs on the phone; a sale never waits for a server |
+| "Prices are in dollars but I charge in bolívares" | Dual currency with editable BCV rate and conversion per sale |
+| "A customer took goods on credit" | Customer ledger with payments and running balance |
+| "I don't know what I sold today" | Reports per day, week, month or range, exportable to CSV and PDF |
+| "Anyone can open the till" | PIN with Argon2id, biometrics and screenshot blocking |
+| "My phone broke and I lost everything" | Manual and automatic backups |
 
 ---
 
-## ✨ Funcionalidad
+## Features
 
-- **Venta**: grilla de productos con búsqueda por nombre o SKU, carrito, cantidades y venta por peso (kilo/litro).
-- **Cobro**: efectivo, tarjeta, transferencia, pago móvil, **pago dividido** y **fiado** con cliente.
-- **Vuelto**: campo de efectivo recibido con cálculo automático del cambio.
-- **Ticket**: numerado, con IVA, guardado como PDF, impresión y devolución o anulación de la venta.
-- **Catálogo**: alta y edición de productos con SKU, precio, costo, stock, stock mínimo, categoría y estado.
-- **Inventario**: entradas de stock, alertas de bajo stock y ajustes.
-- **Clientes**: cuenta corriente, abonos y estado de cuenta.
-- **Gastos**: registro de proveedores y servicios, restados del neto del período.
-- **Devoluciones**: devolución parcial o total con reposición de stock.
-- **Reportes**: total vendido, ventas, efectivo, devoluciones, gastos y neto; exportación a CSV y PDF.
-- **Multi-moneda**: precios en USD, cobro en USD o Bs, tasa BCV y conversión de todo el historial.
-- **Seguridad**: PIN de 6 dígitos con Argon2id, bloqueo por intentos, biometría opcional y capturas de pantalla bloqueadas.
-- **Ajustes**: negocio, apariencia (claro/oscuro), moneda y tasa, IVA, seguridad, copias de seguridad, impresora y registro de actividad.
-
----
-
-## 🖼️ Capturas
-
-| Activación | Productos | Venta |
-|---|---|---|
-| ![Activación](docs/screenshots/01-activacion.png) | ![Productos](docs/screenshots/03-productos.png) | ![Venta](docs/screenshots/04-venta.png) |
-
-| Cobro | Pago completo | Ticket |
-|---|---|---|
-| ![Cobro](docs/screenshots/05-cobro.png) | ![Pago confirmado](docs/screenshots/06-pago-confirmado.png) | ![Ticket](docs/screenshots/07-ticket.png) |
-
-| Reportes | Ajustes | Catálogo vacío |
-|---|---|---|
-| ![Reportes](docs/screenshots/08-reportes.png) | ![Ajustes](docs/screenshots/09-ajustes.png) | ![Vacío](docs/screenshots/02-productos-vacio.png) |
+- **Sale**: product grid with search by name or SKU, cart, quantities, sale by weight.
+- **Payment**: cash, card, transfer, mobile payment, **split payment** and **credit** (fiado).
+- **Change**: cash received field with automatic change calculation.
+- **Ticket**: numbered, with tax, saved as PDF, printed, refunded or voided.
+- **Catalog**: products with SKU, price, cost, stock, minimum stock, category and status.
+- **Inventory**: stock entries, low-stock alerts and adjustments.
+- **Customers**: current account, payments and statement.
+- **Expenses**: suppliers and services, subtracted from the period net.
+- **Returns**: partial or full, with stock restored.
+- **Reports**: sold total, sales, cash, returns, expenses and net; CSV and PDF export.
+- **Multi-currency**: USD prices, USD or Bs charge, BCV rate, whole-history conversion.
+- **Security**: 6-digit PIN (Argon2id), lockout after failed attempts, optional biometrics,
+  screenshots blocked.
+- **Settings**: business, theme, currency and rate, tax, security, backups, printer, audit log.
 
 ---
 
-## 🛠️ Stack
+## Screenshots
 
-| Parte | Tecnología |
+| Activation | Catalog | Sale |
+|---|---|---|
+| ![Activation](docs/screenshots/01-activacion.png) | ![Products](docs/screenshots/03-productos.png) | ![Sale](docs/screenshots/04-venta.png) |
+
+| Payment | Payment complete | Ticket |
+|---|---|---|
+| ![Payment](docs/screenshots/05-cobro.png) | ![Confirmed](docs/screenshots/06-pago-confirmado.png) | ![Ticket](docs/screenshots/07-ticket.png) |
+
+| Reports | Settings | Empty state |
+|---|---|---|
+| ![Reports](docs/screenshots/08-reportes.png) | ![Settings](docs/screenshots/09-ajustes.png) | ![Empty](docs/screenshots/02-productos-vacio.png) |
+
+---
+
+## Stack
+
+| Part | Technology |
 |---|---|
 | App | React Native 0.88 + Expo SDK 58 + TypeScript |
-| Rutas | Expo Router (file-based) |
-| Estado y datos | SQLite en el teléfono con **SQLCipher** (`expo-sqlite` + `useSQLCipher`) |
-| Clave de la base | `expo-secure-store` |
-| PIN | Argon2id (`@noble/hashes`) con comparación en tiempo constante |
-| UI | Sistema propio de tokens y componentes (Material 3), Reanimated |
-| Archivos | `expo-print`, `expo-sharing`, `expo-file-system` |
-| Seguridad de pantalla | `expo-screen-capture` + `expo-local-authentication` |
-| Pruebas | `node:sqlite` en memoria, sin teléfono ni red |
+| Routing | Expo Router |
+| Data | On-device SQLite with **SQLCipher** |
+| Database key | `expo-secure-store` |
+| PIN | Argon2id (`@noble/hashes`), constant-time comparison |
+| UI | Own token system (Material 3) + Reanimated |
+| Files | `expo-print`, `expo-sharing`, `expo-file-system` |
+| Security | `expo-screen-capture`, `expo-local-authentication` |
+| Tests | `node:sqlite` in memory, no phone and no network |
 
-**Sin backend.** No hay servidor, no hay cuenta, no hay nube: el comercio es dueño de sus datos.
+**No backend.** No server, no account, no cloud: the shop owns its data.
 
 ---
 
-## 🏗️ Arquitectura
+## Architecture
 
 ```
 src/
-├── app/            Rutas (Expo Router): tabs + pantallas de flujo
-├── domain/         Reglas puras: dinero, tasas, totales, stock, fiado
-├── application/    Casos de uso: vender, devolver, ajustar stock, gastos
-├── data/           Esquema, migraciones y repositorios sobre SQLite
-├── features/       UI por dominio: venta, catálogo, clientes, reportes, auth
-├── components/     Sistema visual reutilizable
-├── theme/          Tokens: color, tipografía, espaciado, radios
-└── lib/            Utilidades: formato, PDF, CSV, impresión
+├── app/            Routes (Expo Router)
+├── domain/         Pure rules: money, rates, totals, stock, credit
+├── application/    Use cases: sell, return, adjust stock, expenses
+├── data/           Schema, migrations and repositories on SQLite
+├── features/       UI per domain: sales, catalog, customers, reports, auth
+├── components/     Reusable visual system
+├── theme/          Tokens: color, type, spacing, radius
+└── lib/            Utilities: format, PDF, CSV, printing
 ```
 
-La separación es deliberada:
-
-- **`domain`** no sabe que existe React Native. Se puede probar con Node puro.
-- **`application`** orquesta casos de uso y transacciones.
-- **`data`** es el único lugar que habla SQL.
-- **`features`** contiene la UI y consume casos de uso.
-
-Las migraciones son versionadas y se aplican al abrir la base. Una base existente se
-actualiza sin perder datos (hay pruebas que migran una base v3 real).
+`domain` does not know React Native exists; `data` is the only place that speaks SQL.
 
 ---
 
-## 🚀 Desarrollo
-
-Requisitos: **Node 24+** (usa `node:sqlite` en las pruebas) y Android 8+ para el teléfono.
+## Run it
 
 ```bash
 npm install
-npm run typecheck     # TypeScript estricto
-npm run lint          # ESLint
-npm run test:local    # 45 pruebas, sin red y sin teléfono
-npx expo start        # Expo Go o emulador
+npm run typecheck     # strict TypeScript
+npm run lint
+npm run test:local    # 45 tests, no network, no phone
+npx expo start
 ```
 
-### Vista previa en el navegador
-
-```bash
-npx expo start --web
-```
-
-La app usa SQLite con SQLCipher y módulos nativos; en web sirve para revisar la UI,
-no para validar el comportamiento de la base.
-
-### APK
-
-El APK **no se versiona** (`builds/` está ignorado). Se compila localmente:
+APK builds are local and **not published in the repository**:
 
 ```bash
 npx expo prebuild --platform android
 cd android && ./gradlew assembleRelease
 ```
 
-El artefacto queda en `android/app/build/outputs/apk/release/`. En Windows conviene
-compilar en una ruta corta para no chocar con el límite de 260 caracteres.
+---
+
+## Tests
+
+**45 tests** in Node against an in-memory SQLite database: sales, tax, change and
+weight pricing; returns and stock restore; credit balance; expenses; currency
+conversion; Argon2id PIN; a real v3 database migration; BCV rate parsing.
 
 ---
 
-## 🧪 Pruebas
+## Security
 
-```bash
-npm run test:local
-```
-
-**45 pruebas** que corren en Node contra una base SQLite en memoria:
-
-| Área | Qué verifica |
+| Measure | Implementation |
 |---|---|
-| Ventas | totales, IVA, vuelto y venta por peso |
-| Devoluciones | devolución parcial, reposición de stock |
-| Fiado | saldo en dólares, abonos a la tasa del día |
-| Gastos | registro, suma y efecto en el neto |
-| Moneda | conversión de catálogo e historial, tasa por venta |
-| Seguridad | PIN con Argon2id y comparación segura |
-| Migraciones | una base v3 existente migra sin perder datos |
-| BCV | lectura de la tasa desde el HTML del Banco Central |
-
-```bash
-npm run typecheck   # debe pasar antes de cada entrega
-```
+| Database | SQLite encrypted with SQLCipher |
+| Key | Generated on device, stored in `expo-secure-store` |
+| PIN | Argon2id hash; the PIN itself is never stored |
+| Failed attempts | Temporary lockout |
+| Biometrics | Optional, via `expo-local-authentication` |
+| Screenshots | Blocked with `expo-screen-capture` |
+| Data | On the phone only; no server, no telemetry |
+| Secrets | No `.env` or keys in the repository |
 
 ---
 
-## 🔐 Seguridad y datos
+[English](README.md) | [Español](README.es.md)
 
-| Medida | Implementación |
-|---|---|
-| Base de datos | SQLite cifrado con SQLCipher |
-| Clave de cifrado | Generada en el dispositivo y guardada en `expo-secure-store` |
-| PIN | Hash Argon2id, nunca se guarda el PIN |
-| Intentos fallidos | Bloqueo temporal tras varios intentos |
-| Biometría | Opcional, vía `expo-local-authentication` |
-| Capturas | Bloqueadas con `expo-screen-capture` |
-| Datos | Solo en el teléfono; no hay servidor ni telemetría |
-| Secretos | Sin `.env` ni claves en el repositorio |
+## License
 
----
-
-## 📈 Roadmap
-
-- [x] Venta, cobro y ticket con IVA
-- [x] Fiado, abonos y estado de cuenta
-- [x] Devoluciones y gastos
-- [x] Reportes con exportación CSV y PDF
-- [x] Multi-moneda con tasa BCV
-- [x] PIN, biometría y SQLCipher
-- [ ] Impresión térmica por Bluetooth
-- [ ] Sincronización opcional entre cajas
-- [ ] Catálogo con imágenes
-
----
-
-## 📄 Licencia
-
-MIT © 2026 Segar Devs. Consulta [LICENSE](LICENSE).
+Proprietary. Copyright © 2026 Segar Devs. All rights reserved.
+Reading and evaluation allowed; use, copying, modification or distribution without
+written permission is not. See [LICENSE](LICENSE).
