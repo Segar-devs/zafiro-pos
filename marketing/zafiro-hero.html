@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Zafiro POS — hero</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background:
+      radial-gradient(900px 520px at 12% 8%, rgba(56, 189, 248, 0.22), transparent 70%),
+      radial-gradient(700px 420px at 88% 88%, rgba(251, 191, 36, 0.14), transparent 72%),
+      linear-gradient(135deg, #0F52BA 0%, #0B2A3A 52%, #0B1220 100%);
+    color: #fff;
+    position: relative;
+  }
+  .arc { position: absolute; border-radius: 50%; }
+  .arc.a { width: 760px; height: 760px; right: -180px; top: -220px; border: 1px solid rgba(251,191,36,0.28); }
+  .arc.b { width: 520px; height: 520px; right: -60px; top: -100px; border: 1px solid rgba(255,255,255,0.10); }
+  .grain {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(1200px 700px at 30% 40%, #000 20%, transparent 75%);
+  }
+  .wrap {
+    position: relative; z-index: 2; height: 100%; width: 100%;
+    display: grid; grid-template-columns: 1fr 660px; align-items: center;
+    padding: 0 90px;
+  }
+  .left { max-width: 700px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #FBBF24;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; }
+  .brand { display: flex; align-items: center; gap: 22px; margin: 26px 0 34px; }
+  .emblem {
+    width: 92px; height: 92px; border-radius: 50%; border: 4px solid #FBBF24;
+    display: grid; place-items: center; font-size: 56px; font-weight: 800; color: #FBBF24; line-height: 1;
+  }
+  .wordmark { font-size: 54px; font-weight: 800; letter-spacing: -0.02em; }
+  .wordmark em { font-style: normal; color: #FBBF24; }
+  h1 { font-size: 60px; line-height: 1.06; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 24px; }
+  h1 u { text-decoration: none; color: #FBBF24; }
+  .lead { font-size: 22px; line-height: 1.55; color: #CBD5E1; max-width: 600px; margin-bottom: 38px; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    font-size: 16px; font-weight: 600; color: #E2E8F0;
+  }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; background: #4ADE80; display: block; }
+  .chip.g i { background: #FBBF24; }
+  .chip.b i { background: #60A5FA; }
+
+  .stage { position: relative; display: grid; place-items: center; height: 100%; }
+  .shadow {
+    position: absolute; bottom: 92px; width: 400px; height: 58px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.55), transparent 70%); filter: blur(6px);
+  }
+  .phone {
+    position: relative; width: 356px; height: 648px; border-radius: 44px;
+    background: linear-gradient(160deg, #1E293B, #0B1220); padding: 11px;
+    box-shadow: 0 46px 90px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.07);
+  }
+  .screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #F4F7FC; color: #0F172A; position: relative; display: flex; flex-direction: column; }
+  .statusbar {
+    height: 30px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; font-size: 11.5px; font-weight: 700; color: #64748B; background: #fff;
+  }
+  .appbar { background: #0F52BA; color: #fff; padding: 12px 18px 16px; position: relative; }
+  .appbar h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .appbar p { font-size: 12.5px; color: #DBEAFE; margin-top: 3px; }
+  .offline {
+    position: absolute; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(11,18,32,0.45); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px; padding: 5px 10px; font-size: 10.5px; font-weight: 700; color: #E2E8F0;
+  }
+  .offline i { width: 7px; height: 7px; border-radius: 50%; background: #FBBF24; display: block; }
+  .search {
+    margin: -13px 14px 10px; background: #fff; border-radius: 14px; padding: 10px 14px;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.10); font-size: 13px; color: #94A3B8;
+  }
+  .rows { padding: 0 14px; display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    background: #fff; border-radius: 14px; padding: 10px 13px; display: flex; align-items: center; gap: 11px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  .thumb { width: 36px; height: 36px; border-radius: 10px; background: #DBEAFE; flex: none; }
+  .thumb.t2 { background: #FEF3C7; }
+  .thumb.t3 { background: #DCFCE7; }
+  .row .info { flex: 1; }
+  .row .info b { display: block; font-size: 13.5px; }
+  .row .info span { font-size: 11px; color: #7C8BA3; }
+  .price { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .total {
+    margin: 12px 14px 0; background: #fff; border-radius: 16px; padding: 12px 15px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.07);
+  }
+  .total span { font-size: 13px; color: #64748B; font-weight: 600; }
+  .total b { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pay {
+    margin: 10px 14px 0; background: #FBBF24; color: #3B2A05; border-radius: 15px;
+    padding: 14px; text-align: center; font-size: 16px; font-weight: 800;
+    box-shadow: 0 10px 22px rgba(251,191,36,0.32);
+  }
+  .tabs {
+    margin-top: auto; background: #fff; border-top: 1px solid #E2E8F0;
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 6px 14px;
+  }
+  .tab { display: grid; justify-items: center; gap: 4px; color: #94A3B8; font-size: 10.5px; font-weight: 700; }
+  .tab.on { color: #0F52BA; }
+  .tab svg { width: 21px; height: 21px; }
+  .notif {
+    position: absolute; left: -110px; top: 84px; width: 262px; z-index: 3;
+    background: rgba(255,255,255,0.97); color: #0F172A; border-radius: 16px; padding: 14px 16px;
+    box-shadow: 0 22px 48px rgba(0,0,0,0.42); display: flex; gap: 12px; align-items: flex-start;
+  }
+  .notif .tick {
+    width: 34px; height: 34px; border-radius: 50%; background: #DCFCE7; color: #15803D;
+    display: grid; place-items: center; font-size: 17px; font-weight: 800; flex: none;
+  }
+  .notif b { display: block; font-size: 14px; }
+  .notif span { font-size: 12px; color: #64748B; }
+  .badge {
+    position: absolute; left: -110px; bottom: 118px; z-index: 3;
+    background: rgba(15,23,42,0.88); border: 1px solid rgba(251,191,36,0.45);
+    color: #FBBF24; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="arc a"></div>
+  <div class="arc b"></div>
+  <div class="grain"></div>
+
+  <div class="wrap">
+    <section class="left">
+      <div class="eyebrow"><span class="dot"></span> Punto de venta para Android</div>
+
+      <div class="brand">
+        <div class="emblem">Z</div>
+        <div class="wordmark">Zafiro <em>POS</em></div>
+      </div>
+
+      <h1>Cobra en segundos,<br />con o <u>sin internet</u>.</h1>
+      <p class="lead">
+        Catálogo, carrito, fiado, stock, caja y reportes en un solo teléfono.
+        La base de datos va cifrada con SQLCipher y el PIN usa Argon2id.
+      </p>
+
+      <div class="chips">
+        <span class="chip"><i></i> 100 % offline</span>
+        <span class="chip b"><i></i> BCV automático</span>
+        <span class="chip g"><i></i> Datos cifrados</span>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="shadow"></div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="appbar">
+            <h2>Venta</h2>
+            <p>Zafiro POS · Bodega La Esquina</p>
+            <span class="offline"><i></i> Sin conexión</span>
+          </div>
+
+          <div class="search">⌕&nbsp; Buscar producto</div>
+
+          <div class="rows">
+            <div class="row">
+              <div class="thumb"></div>
+              <div class="info"><b>Pepsi 1 L</b><span>2 × Bs 546,98</span></div>
+              <div class="price">Bs 1.093,95</div>
+            </div>
+            <div class="row">
+              <div class="thumb t2"></div>
+              <div class="info"><b>Harina 1 kg</b><span>1 × Bs 45,00</span></div>
+              <div class="price">Bs 45,00</div>
+            </div>
+            <div class="row">
+              <div class="thumb t3"></div>
+              <div class="info"><b>Aceite 1 L</b><span>1 × Bs 38,50</span></div>
+              <div class="price">Bs 38,50</div>
+            </div>
+            <div class="row">
+              <div class="thumb t2"></div>
+              <div class="info"><b>Leche 1 L</b><span>1 × Bs 28,00</span></div>
+              <div class="price">Bs 28,00</div>
+            </div>
+          </div>
+
+          <div class="total"><span>Total</span><b>Bs 1.205,45</b></div>
+          <div class="pay">Cobrar</div>
+
+          <div class="tabs">
+            <div class="tab on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+              <span>Venta</span>
+            </div>
+            <div class="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><rect x="2" y="4" width="20" height="4" rx="1"/><path d="M10 12h4"/></svg>
+              <span>Productos</span>
+            </div>
+            <div class="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+              <span>Reportes</span>
+            </div>
+            <div class="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+              <span>Ajustes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notif">
+        <div class="tick">✓</div>
+        <div>
+          <b>Venta #128 registrada</b>
+          <span>Bs 1.205,45 · Pagada · 9:41</span>
+        </div>
+      </div>
+
+      <div class="badge">Tasa BCV · 911,6243 Bs/$</div>
+    </section>
+  </div>
+</body>
+</html>

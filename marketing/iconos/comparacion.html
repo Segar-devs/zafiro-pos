@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width: 1100px; height: 640px; background:#0B1220; font-family:'Inter','Segoe UI',system-ui,sans-serif; color:#E2E8F0; }
+  .row { display:flex; gap:56px; justify-content:center; padding:46px 40px 0; }
+  .item { text-align:center; }
+  .big { width:260px; height:260px; border-radius:58px; overflow:hidden; box-shadow:0 22px 44px rgba(0,0,0,.45); }
+  .big img { width:100%; height:100%; display:block; }
+  .label { margin-top:12px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#FBBF24; font-weight:700; }
+  .sizes { display:flex; gap:26px; justify-content:center; margin-top:34px; align-items:flex-end; }
+  .sizebox { text-align:center; }
+  .sizebox span { display:block; margin-top:6px; font-size:10px; color:#64748B; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="item"><div class="big"><img src="icono-b.svg"></div><div class="label">B · Medalla</div></div>
+    <div class="item"><div class="big"><img src="icono-d.svg"></div><div class="label">D · Ticket con Z</div></div>
+  </div>
+  <div class="sizes">
+    <div class="sizebox"><img src="icono-b.svg" width="96" height="96"><span>96</span></div>
+    <div class="sizebox"><img src="icono-b.svg" width="64" height="64"><span>64</span></div>
+    <div class="sizebox"><img src="icono-b.svg" width="48" height="48"><span>48</span></div>
+    <div class="sizebox"><img src="icono-d.svg" width="96" height="96"><span>96</span></div>
+    <div class="sizebox"><img src="icono-d.svg" width="64" height="64"><span>64</span></div>
+    <div class="sizebox"><img src="icono-d.svg" width="48" height="48"><span>48</span></div>
+  </div>
+</body>
+</html>
