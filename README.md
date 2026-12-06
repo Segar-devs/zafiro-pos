@@ -195,5 +195,4 @@ npm run typecheck   # debe pasar antes de cada entrega
 
 ## 📄 Licencia
 
-Todos los derechos reservados. El código se publica como muestra de portafolio; no se
-autoriza su uso comercial sin permiso.
+MIT © 2026 Segar Devs. Consulta [LICENSE](LICENSE).
