@@ -1,5 +1,7 @@
 # Zafiro POS
 
+[English](README.md) · **Español**
+
 **Punto de venta móvil y offline-first para bodegas y comercios venezolanos.**
 
 La caja funciona sin internet: vende, cobra, fía y emite ticket aunque no haya señal.
@@ -193,7 +195,6 @@ npm run typecheck   # debe pasar antes de cada entrega
 
 ---
 
-[English](README.md) | **Español**
 
 ## Licencia
 

@@ -1,5 +1,7 @@
 # Zafiro POS
 
+**[English](README.md)** · [Español](README.es.md)
+
 **Offline-first point of sale for small shops.** Sell, charge, give credit and print
 tickets with no internet — the till keeps working when the network does not.
 
@@ -134,8 +136,6 @@ conversion; Argon2id PIN; a real v3 database migration; BCV rate parsing.
 | Secrets | No `.env` or keys in the repository |
 
 ---
-
-[English](README.md) | [Español](README.es.md)
 
 ## License
 
