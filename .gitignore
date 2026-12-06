@@ -49,3 +49,7 @@ example
 # generated native folders
 /ios
 /android
+
+# configuracion local de asistentes
+.claude/
+
